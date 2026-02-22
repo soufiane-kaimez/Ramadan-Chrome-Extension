@@ -1,0 +1,26 @@
+:root {
+  --base-grid: 8px;
+  --colour-body-background: #207a26;
+  --colour-background: #fff;
+  --colour-background-folded: #f5f5f5;
+  --colour-background-stripes: rgba(255, 255, 255, 0.5);
+  --colour-text: #ffffff;
+}
+*,
+:after,
+:before {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Body dimensions are untouched */
+body {
+  background: var(--colour-body-background);
+  font-family: Bitter;
+  padding: calc(var(--base-grid) * 10);
+  width: 600px;
+  height: 600px;
+  padding: 20px;
+  border-radius: 10px;
+  color: #f5f5f5;
+}

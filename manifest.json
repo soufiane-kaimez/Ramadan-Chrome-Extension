@@ -2,6 +2,9 @@
   "manifest_version": 3,
   "name": "simple readear",
   "version": "1.0",
+  "permissions": ["storage"],
+  "host_permission": ["https://dua-dhikr.vercel.app/*"],
+  "background": { "service_worker": "scripts/pop_up.js" },
   "action": {
     "default_popup": "popup.html",
     "default_icon": {

@@ -1,71 +1,188 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:wght@100&display=swap');
-
-
-* {
-    margin: 0px;
-    padding: 0px;
+:root {
+  --base-grid: 8px;
+  --colour-body-background: #d84c6e;
+  --colour-background: #fff;
+  --colour-background-folded: #f5f5f5;
+  --colour-background-stripes: rgba(255, 255, 255, 0.5);
+  --colour-text: #1a1a1a;
 }
 
+/* gemini css code navbar */
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #279024; /* Adjust color to match your theme */
+  padding: 12px 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000; /* Keeps it on top of other elements */
+  display: flex;
+  justify-content: flex-end; /* Puts the link on the right side */
+  box-sizing: border-box;
+}
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: sans-serif;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+.page-title {
+  text-align: center;
+  font-family: sans-serif;
+  color: #333;
+  padding-top: 25px;
+}
+
+*,
+:after,
+:before {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Body dimensions are untouched */
 body {
-    font-family: 'Montserrat', sans-serif;
-    width: 600px;
-    height: 600px;
-    padding: 20px;
-    border-radius: 10px;
-    background-color: white;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+  background: var(--colour-body-background);
+  font-family: Bitter;
+  padding: calc(var(--base-grid) * 10);
+  width: 600px;
+  height: 600px;
+  padding: 20px;
+  border-radius: 10px;
 }
 
-
-body::-webkit-scrollbar {
-    background-color: white;
-    appearance: none;
-    margin-right: 3px;
-    width: 10px;
+/* MODIFIED: Removed grid constraints and forced full size */
+.articles {
+  margin: 0;
+  width: 100%;
+  height: 80%;
+  display: block;
 }
 
-body::-webkit-scrollbar-thumb {
-    background-color: rgba(158, 158, 158, 0.529);
-    appearance: none;
+.articles__article {
+  cursor: pointer;
+  display: block;
+  position: relative;
+  animation-name: animateIn;
+  animation-duration: 0.35s;
+  animation-delay: calc(var(--animation-order) * 100ms);
+  animation-fill-mode: both;
+  animation-timing-function: ease-in-out;
 }
 
-.blocked-sits li {
-    border: 1px solid rgba(0, 0, 0, 0.062);
-    display: flex;
-    border-radius: 5px;
-    padding: 10px;
-    margin: 10px 0px;
-    gap: 10px;
-    align-items: center;
+.articles__article:before {
+  content: "";
+  position: absolute;
+  top: calc(var(--base-grid) * -2);
+  left: calc(var(--base-grid) * -2);
+  border: 2px dashed var(--colour-background);
+  background-image: repeating-linear-gradient(
+    -24deg,
+    transparent,
+    transparent 4px,
+    var(--colour-background-stripes) 0,
+    var(--colour-background-stripes) 5px
+  );
+  z-index: -1;
 }
 
-.blocked-sits li .title-container {
-    flex: 1;
+/* MODIFIED: Changed fixed width/height to 100% to fill the body */
+.articles__article,
+.articles__article:before {
+  width: 100%;
+  height: 100%;
 }
 
-.blocked-sits li .title-container h2 {
-    color: #555;
-    margin-bottom: 5px;
-    width: 100%;
+.articles__link {
+  background-color: var(--colour-body-background);
+  border: 2px solid var(--colour-background);
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
 }
 
-.blocked-sits li .trailing {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.articles__link:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(var(--base-grid) * 3);
+  width: calc(var(--base-grid) * 2);
+  height: calc(var(--base-grid) * 2);
+  margin-top: calc(var(--base-grid) * -1);
+  clip-path: polygon(75% 0, 100% 50%, 75% 100%, 0 100%, 25% 50%, 0 0);
+  -webkit-clip-path: polygon(75% 0, 100% 50%, 75% 100%, 0 100%, 25% 50%, 0 0);
+  background-color: var(--colour-background);
+  opacity: 0;
+  transition:
+    opacity 0.5s ease-in,
+    transform 0.3s ease-in-out 0ms;
 }
 
-.blocked-sits li .trailing button {
-    padding: 10px 20px;
-    background-color: #fa4343;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+.articles__content {
+  background-color: var(--colour-background);
+  color: var(--colour-text);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: calc(var(--base-grid) * 2);
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--colour-background);
 }
 
-.blocked-sits li .trailing button:active {
-    background-color: rgb(241, 109, 109);
+.articles__content--lhs {
+  clip-path: polygon(0 0, 51% 0, 51% 100%, 0 100%);
+  -webkit-clip-path: polygon(0 0, 51% 0, 51% 100%, 0 100%);
+}
+
+.articles__content--rhs {
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+  -webkit-clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+  transition:
+    transform 0.5s ease-in-out,
+    background-color 0.4s ease-in-out;
+}
+
+.articles__title {
+  font-size: calc(var(--base-grid) * 4);
+  line-height: 1.125;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  
+  /* NEW: Centers the text vertically and horizontally */
+  flex-grow: 1;              /* Takes up all available vertical space */
+  display: flex;             /* Becomes a flex container itself */
+  align-items: center;       /* Centers text vertically */
+  justify-content: center;   /* Centers text horizontally */
+  text-align: center;        /* Ensures multi-line text is centered */
+}
+
+.articles__footer {
+  margin-top: auto;
+  font-size: calc(var(--base-grid) * 2);
+  line-height: calc(var(--base-grid) * 2);
+  display: flex;
+  justify-content: space-between;
+}
+
+.articles__link:hover .articles__content--rhs {
+  background-color: var(--colour-background-folded);
+  transform: rotateY(-50deg);
+}
+
+.articles__link:hover:after {
+  opacity: 1;
+  transform: translateX(calc(var(--base-grid) * 1.5));
+  transition:
+    opacity 0.5s ease-in,
+    transform 0.3s ease-in-out 0.25s;
 }

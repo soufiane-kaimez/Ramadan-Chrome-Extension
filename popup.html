@@ -1,26 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles/popup.css" />
+    <script src="scripts/pop_up.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <ol class="articles">
+      <nav class="top-nav">
+      <a href="prayerTimes.html" class="nav-link">Prayer Times ➔</a>
+    </nav>
+    <h1 class="page-title">Daily Dua</h1>
+      <br />
+      <br />
+      <br />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reader</title>
-    <link rel="stylesheet" type="text/css" href="styles/popup.css">
-    <script src="./scripts/pop_up.js" defer></script>
-</head>
-
-<body>
-    <ul class="prayer times ">
-        <li>
-            <div class="title-container">
-                <h2>Adkaar</h2>
+      <li class="articles__article" style="--animation-order: 1">
+        <a class="articles__link" id="card_link">
+          <div class="articles__content articles__content--lhs">
+            <h2 class="articles__title">
+              <span dir="rtl" id="card_content"></span>
+            </h2>
+            <div class="articles__footer">
+              <p>Cakessss</p>
+              <time>1 Jan 2020</time>
             </div>
-
-            <div class="trailing">
-                <button>Next</button>
+          </div>
+          <div
+            class="articles__content articles__content--rhs"
+            aria-hidden="true"
+          >
+            <h2 class="articles__title">
+              <span dir="rtl" id="card_content_folded"></span>
+            </h2>
+            <div class="articles__footer">
+              <p>Cakesssss</p>
+              <time>1 Jan 2020</time>
             </div>
-        </li>
-    </ul>
-</body>
-
+          </div></a
+        >
+      </li>
+    </ol>
+    <script>
+      // document.addEventListener("DOMContentLoaded", () => whenLoadPage());
+    </script>
+  </body>
 </html>
